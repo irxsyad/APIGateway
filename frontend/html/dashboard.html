@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Gateway — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="dashboard-layout">
+
+  <!-- ── SIDEBAR ──────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="logo-icon">🔐</div>
+        <span>API Gateway<small>Keamanan Komputasi Awan</small></span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">Layanan</div>
+      <div class="nav-item" data-section="crypto">
+        <span class="nav-icon">🔒</span> Enkripsi (AES-256)
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar"></div>
+        <div class="user-details">
+          <div class="user-name" id="user-name"></div>
+          <div class="user-key" id="user-key"></div>
+        </div>
+      </div>
+      <button class="btn-logout" id="btn-logout">
+        <span>🚪</span> Keluar
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ─────────────────────────────────── -->
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <h2 id="topbar-title"></h2>
+        <div class="topbar-sub" id="topbar-sub"></div>
+      </div>
+      <div class="user-avatar" style="width:36px;height:36px;font-size:14px"></div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- ── ENCRYPTION ─────────────────────────── -->
+      <section id="section-crypto" class="section">
+        <div id="alert-crypto" class="alert"></div>
+
+        <!-- Key Status Bar -->
+        <div class="key-status-bar" style="margin-bottom:20px">
+          <div class="key-status-info">
+            <div class="status-dot inactive" id="aes-status-dot"></div>
+            <div>
+              <div class="key-status-text" id="aes-status-text">Memuat...</div>
+              <div class="key-status-sub"  id="aes-status-sub"></div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btn-generate-aes">🔑 Generate AES Key</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="inner-tabs" style="margin-bottom:20px">
+          <button class="inner-tab crypto-tab active" data-tab="pane-encrypt">🔒 Enkripsi</button>
+          <button class="inner-tab crypto-tab" data-tab="pane-decrypt">🔓 Dekripsi</button>
+        </div>
+
+        <!-- Encrypt Pane -->
+        <div id="pane-encrypt" class="crypto-pane tab-pane active">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><div class="card-title">Teks yang akan dienkripsi</div></div>
+              <div class="card-body">
+                <form id="form-encrypt">
+                  <div class="form-group">
+                    <textarea id="input-plaintext" class="form-control" rows="8"
+                              placeholder="Ketik teks atau JSON di sini..."></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary">🔒 Enkripsi</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title">Hasil Enkripsi</div></div>
+              <div class="card-body">
+                <div id="encrypt-result" style="display:none">
+                  <div class="form-group">
+                    <label class="result-label">Ciphertext (Base64 · AES-256-GCM)</label>
+                    <textarea id="output-ciphertext" class="form-control form-control-mono"
+                              rows="8" readonly></textarea>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" id="btn-copy-cipher">📋 Salin Ciphertext</button>
+                </div>
+                <p id="encrypt-placeholder" style="color:var(--text-muted);font-size:13px">
+                  Hasil enkripsi akan muncul di sini.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decrypt Pane -->
+        <div id="pane-decrypt" class="crypto-pane tab-pane">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><div class="card-title">Ciphertext yang akan didekripsi</div></div>
+              <div class="card-body">
+                <form id="form-decrypt">
+                  <div class="form-group">
+                    <textarea id="input-ciphertext" class="form-control form-control-mono" rows="8"
+                              placeholder="Tempel ciphertext Base64 di sini..."></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary">🔓 Dekripsi</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div class="card-title">Hasil Dekripsi</div></div>
+              <div class="card-body">
+                <div id="decrypt-result" style="display:none">
+                  <div class="form-group">
+                    <label class="result-label">Plaintext</label>
+                    <textarea id="output-plaintext" class="form-control" rows="8" readonly></textarea>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" id="btn-copy-plain">📋 Salin Plaintext</button>
+                </div>
+                <p id="decrypt-placeholder" style="color:var(--text-muted);font-size:13px">
+                  Hasil dekripsi akan muncul di sini.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-content -->
+</div><!-- /dashboard-layout -->
+
+<div id="toast-container"></div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Gateway — Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon">🔐</div>
+      <h1>API Gateway</h1>
+      <p>Keamanan Komputasi Awan</p>
+    </div>
+
+    <div class="tab-switcher">
+      <button id="tab-login" class="active" data-label="Masuk">Masuk</button>
+      <button id="tab-register" data-label="Daftar">Daftar</button>
+    </div>
+
+    <!-- Login Form -->
+    <div id="form-login">
+      <div id="alert-login" class="alert"></div>
+      <form>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" class="form-control"
+                 placeholder="Masukkan username" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" class="form-control"
+                 placeholder="Masukkan password" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" data-label="Masuk">Masuk</button>
+      </form>
+    </div>
+
+    <!-- Register Form -->
+    <div id="form-register" style="display:none">
+      <div id="alert-register" class="alert"></div>
+      <form>
+        <div class="form-group">
+          <label for="reg_username">Username</label>
+          <input type="text" id="reg_username" name="reg_username" class="form-control"
+                 placeholder="Pilih username" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="reg_password">Password</label>
+          <input type="password" id="reg_password" name="reg_password" class="form-control"
+                 placeholder="Minimal 8 karakter" autocomplete="new-password" />
+        </div>
+        <div class="form-group">
+          <label for="reg_confirm">Konfirmasi Password</label>
+          <input type="password" id="reg_confirm" name="reg_confirm" class="form-control"
+                 placeholder="Ulangi password" autocomplete="new-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" data-label="Daftar">Daftar</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

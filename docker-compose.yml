@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  gateway:
+    build: ./gateway
+    container_name: api_gateway
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      - MONGO_DBNAME=gateway_db
+      - CRYPTO_MONGO_DBNAME=crypto_db
+    depends_on:
+      - mongo
+    networks:
+      - crypto_net
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: api_gateway_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - gateway
+    networks:
+      - crypto_net
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: api_gateway_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - crypto_net
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+
+networks:
+  crypto_net:
+    driver: bridge
